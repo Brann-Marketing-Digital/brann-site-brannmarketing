@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { site } from '../config/site';
 import { servicos } from '../config/servicos';
+import { getPosts } from '../lib/blog';
 
 /**
  * llms.txt — índice do site em texto, para sistemas de IA entenderem a
@@ -8,7 +9,9 @@ import { servicos } from '../config/servicos';
  * páginas, para não sair do ar quando um serviço mudar.
  * Formato: https://llmstxt.org
  */
-export const GET: APIRoute = () => {
+export const GET: APIRoute = async () => {
+  const posts = await getPosts();
+
   const linhas = [
     `# ${site.name}`,
     '',
@@ -27,8 +30,20 @@ export const GET: APIRoute = () => {
     `- [Início](${site.url}/): apresentação da agência, serviços, equipe e contato.`,
     `- [Serviços](${site.url}/servicos/): lista completa dos serviços.`,
     `- [Marketing digital em ${site.city}](${site.url}/marketing-digital-tubarao/): atendimento na cidade e na ${site.region.fullName}, cidades atendidas e perguntas frequentes.`,
+    `- [Conteúdos](${site.url}/blog/): artigos sobre marketing digital, tráfego pago e SEO local.`,
     `- [Política de privacidade](${site.url}/politica-de-privacidade/): tratamento de dados e cookies.`,
     '',
+    ...(posts.length > 0
+      ? [
+          '## Conteúdos',
+          '',
+          ...posts.map(
+            (post) =>
+              `- [${post.data.title}](${site.url}/blog/${post.id}/): ${post.data.description}`,
+          ),
+          '',
+        ]
+      : []),
     '## Contato',
     '',
     `- WhatsApp: ${site.contact.whatsappDisplay}`,

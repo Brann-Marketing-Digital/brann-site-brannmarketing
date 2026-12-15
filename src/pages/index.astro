@@ -6,6 +6,7 @@ import IconCards from '../components/IconCards.astro';
 import FeatureBlock from '../components/FeatureBlock.astro';
 import TeamSection from '../components/TeamSection.astro';
 import CtaBanner from '../components/CtaBanner.astro';
+import BlogSection from '../components/BlogSection.astro';
 import Marquee from '../components/Marquee.astro';
 import { site } from '../config/site';
 import fotoRedes from '../assets/servicos/gestao-redes-sociais.jpg';
@@ -211,6 +212,7 @@ const equipe = [
     intro="Três fundadores, unidos pelo mesmo objetivo e apoiados por uma rede de especialistas, para fazer acontecer."
     members={equipe}
   />
+  <BlogSection id="blog" />
   <CtaBanner
     id="contato"
     title="Fale conosco!"

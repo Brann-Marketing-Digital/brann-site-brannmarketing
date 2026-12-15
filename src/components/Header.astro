@@ -14,7 +14,11 @@ const instagram = site.social.find((item) => item.label === 'Instagram');
       <Logo class="w-32 sm:w-36 md:w-54" />
     </a>
 
-    <nav aria-label="Principal" class="nav hidden items-center md:flex" data-nav>
+    <nav
+      aria-label="Principal"
+      class="nav hidden items-center md:flex"
+      data-nav
+    >
       <span class="nav-pill" aria-hidden="true" data-nav-pill></span>
       {site.nav.map((item) => (
         <a href={item.href} class="nav-link" data-nav-link>

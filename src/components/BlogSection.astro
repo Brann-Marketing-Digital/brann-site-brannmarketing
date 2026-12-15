@@ -1,0 +1,51 @@
+---
+import Section from './Section.astro';
+import PostCard from './PostCard.astro';
+import { getPosts } from '../lib/blog';
+
+interface Props {
+  id?: string;
+  title?: string;
+  intro?: string;
+  tone?: 'default' | 'alt';
+  /** Quantos posts mostrar. Três fecham a linha no desktop. */
+  limit?: number;
+}
+
+const {
+  id,
+  title = 'Conteúdos',
+  intro = 'Material para entender o que está por trás das decisões de marketing do seu negócio.',
+  tone = 'alt',
+  limit = 3,
+} = Astro.props;
+
+const posts = (await getPosts()).slice(0, limit);
+---
+
+{posts.length > 0 && (
+  <Section id={id} {tone}>
+    <div class="mx-auto mb-10 max-w-3xl space-y-3 text-center">
+      <h2 class="text-3xl font-bold sm:text-4xl">{title}</h2>
+      {intro && <p class="text-lg text-muted">{intro}</p>}
+    </div>
+
+    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {posts.map((post) => (
+        <li>
+          <PostCard {post} />
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-10 text-center">
+      <a
+        href="/blog/"
+        class="inline-flex items-center gap-2 font-semibold text-brand-600 hover:text-brand-700"
+      >
+        Ver todas as publicações
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </Section>
+)}

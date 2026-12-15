@@ -26,7 +26,10 @@ const { id, title, intro, items, tone = 'default', columns = 3 } = Astro.props;
     <h2 class="text-3xl font-bold sm:text-4xl">{title}</h2>
     {intro && <p class="text-lg text-muted">{intro}</p>}
   </div>
-  <ul data-reveal="group" class="flex flex-wrap justify-center gap-x-5 gap-y-12 pt-6">
+  <ul
+    data-reveal="group"
+    class="flex flex-wrap justify-center gap-x-5 gap-y-12 pt-6"
+  >
     {items.map((item) => (
       <li
         class:list={[
@@ -39,14 +42,8 @@ const { id, title, intro, items, tone = 'default', columns = 3 } = Astro.props;
         <span class="card-icon absolute top-0 left-6 grid size-14 -translate-y-1/2 place-items-center rounded-full bg-brand-600 text-white shadow-lg shadow-brand-600/30">
           <Icon name={item.icon} class="size-8" />
         </span>
-        <h3 class="text-lg font-bold">
-          {item.title}
-        </h3>
-        {item.text && (
-          <p class="text-muted">
-            {item.text}
-          </p>
-        )}
+        <h3 class="text-lg font-bold">{item.title}</h3>
+        {item.text && <p class="text-muted">{item.text}</p>}
       </li>
     ))}
   </ul>

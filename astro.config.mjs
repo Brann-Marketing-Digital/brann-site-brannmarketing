@@ -19,6 +19,13 @@ export default defineConfig({
         } else if (item.url.includes('/servicos/')) {
           item.priority = 0.8;
           item.changefreq = 'monthly';
+        } else if (item.url.endsWith('/blog/')) {
+          // A listagem muda a cada post novo; os posts em si não mudam.
+          item.priority = 0.7;
+          item.changefreq = 'weekly';
+        } else if (item.url.includes('/blog/')) {
+          item.priority = 0.6;
+          item.changefreq = 'monthly';
         } else {
           item.priority = 0.3;
           item.changefreq = 'yearly';

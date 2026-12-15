@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import PostCard from '../../components/PostCard.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { site } from '../../config/site';
+import { getPosts } from '../../lib/blog';
+
+const posts = await getPosts();
+const url = new URL('/blog/', site.url).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Blog',
+      '@id': `${url}#blog`,
+      url,
+      name: `Conteúdos | ${site.name}`,
+      inLanguage: site.locale,
+      isPartOf: { '@id': `${site.url}/#website` },
+      publisher: { '@id': `${site.url}/#organization` },
+      blogPost: posts.map((post) => ({
+        '@type': 'BlogPosting',
+        '@id': `${site.url}/blog/${post.id}/#post`,
+        headline: post.data.title,
+        datePublished: post.data.pubDate.toISOString(),
+        url: `${site.url}/blog/${post.id}/`,
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Início', item: site.url },
+        { '@type': 'ListItem', position: 2, name: 'Conteúdos', item: url },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Conteúdos"
+  description={`Artigos sobre marketing digital, tráfego pago, SEO local e presença online, pela equipe da ${site.name}, em ${site.city} (${site.region.state}).`}
+  intro={false}
+>
+  <script
+    slot="head"
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify(jsonLd)}
+  />
+  <Section>
+    <nav aria-label="Trilha de navegação" class="mb-8 text-sm text-muted">
+      <a href="/" class="hover:text-brand-600">
+        Início
+      </a>
+      <span aria-hidden="true" class="mx-2">
+        /
+      </span>
+      <span class="text-ink">Conteúdos</span>
+    </nav>
+
+    <div class="max-w-2xl space-y-5">
+      <h1 class="text-4xl leading-[1.1] font-extrabold sm:text-5xl">
+        Conteúdos
+      </h1>
+      <p class="text-lg text-muted">
+        O que a gente aprende atendendo empresas de {site.city} e região,
+        escrito em português claro: tráfego pago, SEO local, redes sociais e
+        presença digital.
+      </p>
+    </div>
+  </Section>
+
+  <Section tone="alt">
+    {posts.length > 0 ? (
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {posts.map((post) => (
+          <li>
+            <PostCard {post} />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="text-lg text-muted">Os primeiros conteúdos estão a caminho.</p>
+    )}
+  </Section>
+
+  <CtaBanner
+    title="Quer falar do seu caso?"
+    text="Conte o momento da sua marca e a gente indica o próximo passo, sem compromisso."
+    label={site.cta.label}
+    href={site.cta.href}
+  />
+</BaseLayout>

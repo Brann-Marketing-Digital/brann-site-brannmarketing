@@ -1,0 +1,238 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import PostCard from '../../components/PostCard.astro';
+import { site } from '../../config/site';
+import { servicos } from '../../config/servicos';
+import { getPosts, formatDate, isoDate, type Post } from '../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const { title, description, pubDate, updatedDate, category } = post.data;
+
+/** Serviço relacionado, para o link interno no fim do texto. */
+const servico = post.data.servico
+  ? servicos.find((s) => s.slug === post.data.servico)
+  : undefined;
+
+/** Outras publicações, para não deixar o post como página sem saída. */
+const outros = (await getPosts())
+  .filter((outro) => outro.id !== post.id)
+  .slice(0, 3);
+
+const url = new URL(`/blog/${post.id}/`, site.url).href;
+const blogUrl = new URL('/blog/', site.url).href;
+const orgId = `${site.url}/#organization`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      '@id': `${url}#post`,
+      url,
+      headline: title,
+      description,
+      inLanguage: site.locale,
+      datePublished: pubDate.toISOString(),
+      dateModified: (updatedDate ?? pubDate).toISOString(),
+      author: { '@id': orgId },
+      publisher: { '@id': orgId },
+      isPartOf: { '@id': `${blogUrl}#blog` },
+      mainEntityOfPage: { '@id': `${url}#post` },
+      image: new URL(site.ogImage, site.url).href,
+      articleSection: category,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Início', item: site.url },
+        { '@type': 'ListItem', position: 2, name: 'Conteúdos', item: blogUrl },
+        { '@type': 'ListItem', position: 3, name: title, item: url },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} {description} intro={false} ogType="article">
+  <script
+    slot="head"
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify(jsonLd)}
+  />
+  <Section>
+    <nav aria-label="Trilha de navegação" class="mb-8 text-sm text-muted">
+      <a href="/" class="hover:text-brand-600">
+        Início
+      </a>
+      <span aria-hidden="true" class="mx-2">
+        /
+      </span>
+      <a href="/blog/" class="hover:text-brand-600">
+        Conteúdos
+      </a>
+      <span aria-hidden="true" class="mx-2">
+        /
+      </span>
+      <span class="text-ink">{title}</span>
+    </nav>
+
+    <article class="mx-auto max-w-2xl">
+      <header class="space-y-5">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+          <span class="font-semibold text-brand-600">{category}</span>
+          <time class="text-muted" datetime={isoDate(pubDate)}>
+            {formatDate(pubDate)}
+          </time>
+        </div>
+        <h1 class="text-4xl leading-[1.1] font-extrabold text-balance sm:text-5xl">
+          {title}
+        </h1>
+        <p class="text-lg text-muted">{description}</p>
+        {updatedDate && (
+          <p class="text-sm text-muted">
+            Atualizado em{' '}
+            <time datetime={isoDate(updatedDate)}>
+              {formatDate(updatedDate)}
+            </time>
+          </p>
+        )}
+      </header>
+
+      <div class="post-body mt-10">
+        <Content />
+      </div>
+
+      {servico && (
+        <aside class="mt-12 rounded-card border border-line bg-surface-alt p-6">
+          <p class="text-sm font-semibold text-brand-600">
+            Serviço relacionado
+          </p>
+          <h2 class="mt-1 text-xl font-bold">{servico.title}</h2>
+          <p class="mt-2 text-muted">{servico.intro}</p>
+          <a
+            href={`/servicos/${servico.slug}/`}
+            class="mt-4 inline-flex items-center gap-2 font-semibold text-brand-600 hover:text-brand-700"
+          >
+            Ver detalhes do serviço
+            <span aria-hidden="true">→</span>
+          </a>
+        </aside>
+      )}
+    </article>
+  </Section>
+
+  {outros.length > 0 && (
+    <Section tone="alt">
+      <h2 class="mb-8 text-2xl font-bold sm:text-3xl">Leia também</h2>
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {outros.map((outro) => (
+          <li>
+            <PostCard post={outro} as="h3" />
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )}
+
+  <CtaBanner
+    title="Quer aplicar isso no seu negócio?"
+    text="Conte o momento da sua marca e a gente desenha o próximo passo junto com você."
+    label={site.cta.label}
+    href={site.cta.href}
+  />
+</BaseLayout>
+
+<style>
+  /* Texto longo vindo do markdown. Sem plugin de tipografia, as regras moram aqui. */
+  .post-body {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--color-ink);
+  }
+
+  /* O HTML vem do markdown e não recebe o atributo de escopo: os seletores
+     que miram esses elementos precisam de :global. */
+  .post-body > :global(* + *) {
+    margin-top: 1.25em;
+  }
+
+  .post-body :global(h2) {
+    margin-top: 2.25em;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .post-body :global(h3) {
+    margin-top: 1.75em;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .post-body :global(ul),
+  .post-body :global(ol) {
+    padding-left: 1.5rem;
+  }
+
+  .post-body :global(ul) {
+    list-style: disc;
+  }
+
+  .post-body :global(ol) {
+    list-style: decimal;
+  }
+
+  .post-body :global(li + li) {
+    margin-top: 0.5em;
+  }
+
+  .post-body :global(li::marker) {
+    color: var(--color-brand-600);
+  }
+
+  .post-body :global(strong) {
+    font-weight: 700;
+  }
+
+  .post-body :global(a) {
+    color: var(--color-brand-700);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .post-body :global(a:hover) {
+    color: var(--color-brand-600);
+  }
+
+  .post-body :global(blockquote) {
+    border-left: 3px solid var(--color-brand-300);
+    padding-left: 1.25rem;
+    color: var(--color-muted);
+    font-style: italic;
+  }
+
+  .post-body :global(hr) {
+    border: 0;
+    border-top: 1px solid var(--color-line);
+  }
+</style>

@@ -99,6 +99,7 @@ export const site = {
     { label: 'Sobre', href: '/#sobre' },
     { label: 'Serviços', href: '/#servicos' },
     { label: 'Equipe', href: '/#equipe' },
+    { label: 'Conteúdos', href: '/#blog' },
     { label: 'Contato', href: '/#contato' },
   ] satisfies NavLink[],
 
@@ -144,6 +145,7 @@ export const site = {
           label: 'Marketing digital em Tubarão',
           href: '/marketing-digital-tubarao/',
         },
+        { label: 'Conteúdos', href: '/blog/' },
         { label: 'Contato', href: '/#contato' },
       ],
     },

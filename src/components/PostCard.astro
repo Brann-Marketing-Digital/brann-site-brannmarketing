@@ -1,0 +1,28 @@
+---
+import type { Post } from '../lib/blog';
+import { formatDate, isoDate } from '../lib/blog';
+
+interface Props {
+  post: Post;
+  /** H2 na home, H3 quando o card aparece dentro de outra seção com título. */
+  as?: 'h2' | 'h3';
+}
+
+const { post, as: Tag = 'h2' } = Astro.props;
+const { title, description, pubDate, category } = post.data;
+---
+
+<a
+  href={`/blog/${post.id}/`}
+  class="flex h-full flex-col gap-3 rounded-card border border-line bg-surface p-6 transition-colors duration-150 ease-out hover:border-brand-300"
+>
+  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+    <span class="font-semibold text-brand-600">{category}</span>
+    <time class="text-muted" datetime={isoDate(pubDate)}>
+      {formatDate(pubDate)}
+    </time>
+  </div>
+  <Tag class="text-xl font-bold text-balance">{title}</Tag>
+  <p class="text-muted">{description}</p>
+  <span class="mt-auto pt-2 font-semibold text-brand-600">Ler publicação</span>
+</a>

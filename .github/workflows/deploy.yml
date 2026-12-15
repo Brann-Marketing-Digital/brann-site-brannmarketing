@@ -3,6 +3,10 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Rebuild diário: é o que faz um post com data futura entrar no ar sozinho.
+  # O cron é em UTC; 12:00 UTC = 09:00 em Brasília.
+  schedule:
+    - cron: '0 12 * * *'
   workflow_dispatch:
 
 permissions:
