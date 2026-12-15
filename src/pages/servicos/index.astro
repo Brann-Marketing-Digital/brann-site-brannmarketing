@@ -1,0 +1,108 @@
+---
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { site } from '../../config/site';
+import { servicos } from '../../config/servicos';
+
+const url = new URL('/servicos/', site.url).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${url}#page`,
+      url,
+      name: 'Serviços',
+      isPartOf: { '@id': `${site.url}/#website` },
+      about: { '@id': `${site.url}/#organization` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Início', item: site.url },
+        { '@type': 'ListItem', position: 2, name: 'Serviços', item: url },
+      ],
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${url}#lista`,
+      itemListElement: servicos.map((servico, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: servico.title,
+        url: `${site.url}/servicos/${servico.slug}/`,
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Serviços"
+  description="Gestão de redes sociais, criação de sites, identidade visual, vídeos, SEO, tráfego pago, captação de leads e ferramentas sob medida."
+  intro={false}
+>
+  <script
+    slot="head"
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify(jsonLd)}
+  />
+  <Section>
+    <nav aria-label="Trilha de navegação" class="mb-8 text-sm text-muted">
+      <a href="/" class="hover:text-brand-600">
+        Início
+      </a>
+      <span aria-hidden="true" class="mx-2">
+        /
+      </span>
+      <span class="text-ink">Serviços</span>
+    </nav>
+
+    <div class="max-w-2xl space-y-5">
+      <h1 class="text-4xl leading-[1.1] font-extrabold sm:text-5xl">
+        Nossos serviços
+      </h1>
+      <p class="text-lg text-muted">
+        Tudo o que a sua marca precisa para aparecer, ser lembrada e vender.
+        Cada serviço funciona sozinho e rende mais combinado com os outros.
+      </p>
+    </div>
+  </Section>
+
+  <Section tone="alt">
+    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {servicos.map((servico) => (
+        <li>
+          <a
+            href={`/servicos/${servico.slug}/`}
+            class="flex h-full flex-col gap-3 rounded-card border border-line bg-surface p-6 transition-colors duration-150 ease-out hover:border-brand-300"
+          >
+            <Icon
+              name={servico.icon}
+              class="size-8 text-brand-600"
+              aria-hidden="true"
+            />
+            <h2 class="text-xl font-bold">{servico.title}</h2>
+            <p class="text-muted">{servico.intro}</p>
+            <span class="mt-auto pt-2 font-semibold text-brand-600">
+              Ver detalhes
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <CtaBanner
+    id="contato"
+    title="Não sabe por onde começar?"
+    text="Conte o momento da sua marca e a gente indica o caminho, sem compromisso."
+    label={site.cta.label}
+    href={site.cta.href}
+  />
+</BaseLayout>

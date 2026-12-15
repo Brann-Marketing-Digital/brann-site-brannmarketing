@@ -31,6 +31,60 @@ export const site = {
   url: 'https://brannmarketing.com.br',
   locale: 'pt-BR',
 
+  /** Ano de fundação, usado no schema. */
+  foundingYear: '2021',
+
+  /** Imagem padrão de compartilhamento (1200x630). Caminho a partir de public/. */
+  ogImage: '/og.jpg',
+
+  /** Cidade-sede. É o foco do SEO local e a base do atendimento. */
+  city: 'Tubarão',
+
+  /**
+   * Cidades atendidas, Tubarão primeiro. Alimenta o areaServed do schema.
+   * São os 18 municípios da AMUREL (Associação de Municípios da Região de
+   * Laguna). Criciúma e Içara ficaram de fora porque pertencem à AMREC;
+   * se o atendimento chegar lá, entram aqui e o texto deixa de dizer AMUREL.
+   */
+  areaServed: [
+    'Tubarão',
+    'Armazém',
+    'Braço do Norte',
+    'Capivari de Baixo',
+    'Grão-Pará',
+    'Gravatal',
+    'Imaruí',
+    'Imbituba',
+    'Jaguaruna',
+    'Laguna',
+    'Pedras Grandes',
+    'Pescaria Brava',
+    'Rio Fortuna',
+    'Sangão',
+    'Santa Rosa de Lima',
+    'São Ludgero',
+    'São Martinho',
+    'Treze de Maio',
+  ],
+
+  /** As vizinhas de maior porte, para citar em texto sem listar as 18. */
+  mainCities: [
+    'Tubarão',
+    'Laguna',
+    'Capivari de Baixo',
+    'Braço do Norte',
+    'Imbituba',
+  ],
+
+  region: {
+    state: 'SC',
+    stateName: 'Santa Catarina',
+    country: 'BR',
+    /** Nome da região, usado em texto e no schema. */
+    name: 'AMUREL',
+    fullName: 'região da AMUREL',
+  },
+
   contact: {
     whatsapp: whatsappUrl,
     whatsappDisplay: '+55 48 99841-0334',
@@ -61,14 +115,24 @@ export const site = {
     {
       title: 'Serviços',
       links: [
-        { label: 'Gestão de redes sociais', href: '/#servicos' },
-        { label: 'Criação de site', href: '/#servicos' },
-        { label: 'Criação de identidade visual', href: '/#servicos' },
-        { label: 'Produção de vídeos', href: '/#servicos' },
-        { label: 'SEO estrutural', href: '/#servicos' },
-        { label: 'Tráfego pago', href: '/#servicos' },
-        { label: 'Captação de leads', href: '/#servicos' },
-        { label: 'Ferramentas digitais sob medida', href: '/#servicos' },
+        {
+          label: 'Gestão de redes sociais',
+          href: '/servicos/gestao-de-redes-sociais/',
+        },
+        { label: 'Criação de site', href: '/servicos/criacao-de-sites/' },
+        {
+          label: 'Criação de identidade visual',
+          href: '/servicos/identidade-visual/',
+        },
+        { label: 'Produção de vídeos', href: '/servicos/producao-de-videos/' },
+        { label: 'SEO estrutural', href: '/servicos/seo-estrutural/' },
+        { label: 'Tráfego pago', href: '/servicos/trafego-pago/' },
+        { label: 'Captação de leads', href: '/servicos/captacao-de-leads/' },
+        {
+          label: 'Ferramentas digitais sob medida',
+          href: '/servicos/ferramentas-digitais/',
+        },
+        { label: 'Ver todos os serviços', href: '/servicos/' },
       ],
     },
     {
@@ -76,6 +140,10 @@ export const site = {
       links: [
         { label: 'Sobre', href: '/#sobre' },
         { label: 'Equipe', href: '/#equipe' },
+        {
+          label: 'Marketing digital em Tubarão',
+          href: '/marketing-digital-tubarao/',
+        },
         { label: 'Contato', href: '/#contato' },
       ],
     },

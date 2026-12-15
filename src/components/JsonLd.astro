@@ -1,0 +1,106 @@
+---
+/**
+ * Grafo JSON-LD do site, ligado por @id.
+ *
+ * Organization e WebSite vão em todas as páginas: são as entidades que o Google
+ * e os modelos de IA usam para entender quem é a Brann. As páginas podem somar
+ * os próprios nós (Service, BreadcrumbList) pelo slot "head" do BaseLayout.
+ *
+ * Quando tivermos endereço, telefone fixo e horário, trocar Organization por
+ * LocalBusiness e acrescentar address, geo e openingHoursSpecification.
+ */
+import { site } from '../config/site';
+
+const base = site.url;
+const orgId = `${base}/#organization`;
+const siteId = `${base}/#website`;
+
+const equipe = [
+  {
+    name: 'Guilherme Viana',
+    jobTitle: 'Head Comercial e Vendas',
+  },
+  {
+    name: 'João Duarte',
+    jobTitle: 'Head de Estratégia e Criação',
+  },
+  {
+    name: 'Gustavo Sorato',
+    jobTitle: 'Head de Operações e Processos',
+  },
+];
+
+const pessoas = equipe.map((p) => ({
+  '@type': 'Person',
+  '@id': `${base}/#${p.name.toLowerCase().replace(/[^a-z]+/g, '-')}`,
+  name: p.name,
+  jobTitle: p.jobTitle,
+  worksFor: { '@id': orgId },
+}));
+
+const graph = [
+  {
+    '@type': 'Organization',
+    '@id': orgId,
+    name: site.name,
+    alternateName: 'Brann',
+    url: base,
+    description: site.description,
+    slogan: site.tagline,
+    foundingDate: site.foundingYear,
+    logo: {
+      '@type': 'ImageObject',
+      '@id': `${base}/#logo`,
+      url: `${base}/og.jpg`,
+      width: 1200,
+      height: 630,
+    },
+    image: { '@id': `${base}/#logo` },
+    areaServed: site.areaServed.map((cidade) => ({
+      '@type': 'City',
+      name: cidade,
+      containedInPlace: {
+        '@type': 'State',
+        name: site.region.stateName,
+      },
+    })),
+    knowsAbout: [
+      'Marketing digital',
+      'Gestão de redes sociais',
+      'Criação de sites',
+      'Identidade visual',
+      'Produção de vídeos',
+      'SEO',
+      'Tráfego pago',
+      'Captação de leads',
+    ],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      telephone: site.contact.whatsappDisplay,
+      availableLanguage: ['pt-BR'],
+      areaServed: site.region.country,
+    },
+    sameAs: site.social.map((s) => s.href),
+    employee: pessoas.map((p) => ({ '@id': p['@id'] })),
+  },
+  ...pessoas,
+  {
+    '@type': 'WebSite',
+    '@id': siteId,
+    url: base,
+    name: site.name,
+    description: site.description,
+    inLanguage: 'pt-BR',
+    publisher: { '@id': orgId },
+  },
+];
+
+const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
+---
+
+<script
+  type="application/ld+json"
+  is:inline
+  set:html={JSON.stringify(jsonLd)}
+/>

@@ -33,3 +33,7 @@ pnpm-debug.log*
 .agents/
 /docs/
 .vscode/
+
+# Lockfile das skills de IA e plano de trabalho: ficam locais
+skills-lock.json
+/PLANO-SEO-GEO.md

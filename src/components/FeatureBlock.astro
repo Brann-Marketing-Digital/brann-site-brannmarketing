@@ -16,6 +16,8 @@ interface Props {
   /** Inverte a ordem texto/imagem no desktop. */
   reverse?: boolean;
   tone?: 'default' | 'alt';
+  /** Página própria do assunto. Rende o link "Saiba mais". */
+  href?: string;
 }
 
 const {
@@ -28,6 +30,7 @@ const {
   icon,
   reverse = false,
   tone = 'default',
+  href,
 } = Astro.props;
 ---
 
@@ -48,6 +51,21 @@ const {
             </li>
           ))}
         </ul>
+      )}
+      {href && (
+        <p class="pt-2">
+          <a
+            href={href}
+            class="saiba-mais inline-flex items-center gap-1.5 font-semibold text-brand-600"
+          >
+            Saiba mais sobre {title.toLowerCase()}
+            <Icon
+              name="lucide:arrow-right"
+              class="seta size-4"
+              aria-hidden="true"
+            />
+          </a>
+        </p>
       )}
     </div>
     {image ? (
@@ -148,6 +166,25 @@ const {
   @media (prefers-reduced-motion: reduce) {
     .paint-sketch {
       display: none;
+    }
+  }
+</style>
+
+<style>
+  /* A seta anda um passo no hover; sai de cena no reduced motion. */
+  .saiba-mais .seta {
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .saiba-mais:hover .seta {
+      transform: translateX(3px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .saiba-mais .seta {
+      transition: none;
     }
   }
 </style>

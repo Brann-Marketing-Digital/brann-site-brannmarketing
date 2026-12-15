@@ -1,2 +1,8 @@
 User-agent: *
 Allow: /
+
+# Preferências de uso do conteúdo por sistemas de IA.
+# Rascunho IETF: draft-romm-aipref-contentsignals
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
+
+Sitemap: https://brannmarketing.com.br/sitemap-index.xml

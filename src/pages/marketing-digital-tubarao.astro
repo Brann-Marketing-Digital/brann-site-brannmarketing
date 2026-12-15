@@ -1,0 +1,270 @@
+---
+/**
+ * Página de cidade — Tubarão.
+ *
+ * É aqui que mora o peso do SEO local. A home e as páginas de serviço seguem
+ * com tom nacional; esta página concentra os sinais de Tubarão e região.
+ *
+ * Só criar uma segunda página de cidade (Laguna, Capivari) depois desta
+ * maturar, e com conteúdo próprio: página de cidade copiada e colada trocando
+ * o nome é doorway page, e o Google penaliza.
+ */
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import Button from '../components/Button.astro';
+import { site } from '../config/site';
+import { servicos } from '../config/servicos';
+
+const url = new URL('/marketing-digital-tubarao/', site.url).href;
+const orgId = `${site.url}/#organization`;
+
+const faq = [
+  {
+    q: 'A Brann atende presencialmente em Tubarão?',
+    a: 'Sim. Reuniões de alinhamento, gravações e visitas acontecem presencialmente em Tubarão e nas cidades vizinhas. O dia a dia do projeto corre por WhatsApp e chamadas, que é mais rápido para os dois lados.',
+  },
+  {
+    q: 'Vocês atendem empresas fora da região?',
+    a: 'Atendemos. A base é Tubarão, mas marketing digital se faz à distância sem perda de qualidade, salvo quando o projeto exige gravação presencial. Nesse caso, combinamos o deslocamento na proposta.',
+  },
+  {
+    q: 'Por que contratar uma agência da região em vez de uma de fora?',
+    a: 'Pela proximidade quando ela importa: gravar na sua empresa, sentar junto para resolver um impasse, entender o calendário do comércio local. Em tudo o que é feito pelo computador, de fora funciona igual.',
+  },
+  {
+    q: 'Quais cidades da região vocês atendem?',
+    a: `Tubarão e os municípios da ${site.region.fullName}: ${site.areaServed.slice(1).join(', ')}.`,
+  },
+  {
+    q: 'Quanto custa contratar marketing digital em Tubarão?',
+    a: 'Depende do serviço e do tamanho da operação. Montamos o escopo a partir de uma conversa de entendimento, sem custo, antes de falar em valor. Não trabalhamos com pacote fechado vendido antes de entender o negócio.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      '@id': `${url}#service`,
+      name: `Marketing digital em ${site.city}`,
+      description: `Agência de marketing digital em ${site.city}, Santa Catarina: redes sociais, sites, identidade visual, vídeos, SEO e tráfego pago.`,
+      url,
+      serviceType: 'Marketing digital',
+      provider: { '@id': orgId },
+      areaServed: [
+        {
+          '@type': 'City',
+          name: site.city,
+          containedInPlace: {
+            '@type': 'State',
+            name: site.region.stateName,
+          },
+        },
+        ...site.areaServed.slice(1).map((cidade) => ({
+          '@type': 'City',
+          name: cidade,
+        })),
+      ],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Serviços',
+        itemListElement: servicos.map((s) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: s.title,
+            url: `${site.url}/servicos/${s.slug}/`,
+          },
+        })),
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Início', item: site.url },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: `Marketing digital em ${site.city}`,
+          item: url,
+        },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      mainEntity: faq.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`Marketing digital em ${site.city}, SC`}
+  description={`Agência de marketing digital em ${site.city} e região: redes sociais, criação de sites, identidade visual, vídeos, SEO e tráfego pago. Atendimento presencial na ${site.region.fullName}.`}
+  intro={false}
+>
+  <script
+    slot="head"
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify(jsonLd)}
+  />
+  <Section>
+    <nav aria-label="Trilha de navegação" class="mb-8 text-sm text-muted">
+      <a href="/" class="hover:text-brand-600">
+        Início
+      </a>
+      <span aria-hidden="true" class="mx-2">
+        /
+      </span>
+      <span class="text-ink">Marketing digital em {site.city}</span>
+    </nav>
+
+    <div class="max-w-3xl space-y-6">
+      <span class="inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-sm font-semibold text-brand-700">
+        <Icon name="ph:map-pin-duotone" class="size-4" aria-hidden="true" />
+        {site.city} · {site.region.stateName}
+      </span>
+
+      <h1 class="text-4xl leading-[1.1] font-extrabold sm:text-5xl">
+        Marketing digital em {site.city}
+      </h1>
+
+      <p class="text-lg text-muted">
+        A Brann é uma agência de marketing digital com base em {site.city}, em
+        Santa Catarina, atuando desde {site.foundingYear}. Atendemos empresas da
+        cidade e da {site.region.fullName} — e também clientes no restante do
+        país, porque boa parte do trabalho não depende de distância.
+      </p>
+
+      <Button href={site.cta.href} size="lg">
+        {site.cta.label}
+      </Button>
+    </div>
+  </Section>
+
+  <Section tone="alt">
+    <div class="mx-auto max-w-3xl space-y-10">
+      <div class="space-y-3">
+        <h2 class="text-2xl font-bold sm:text-3xl">
+          O que muda em ter a agência por perto
+        </h2>
+        <p class="text-lg text-muted">
+          Quase tudo em marketing digital é feito no computador e funciona igual
+          de qualquer lugar. A proximidade pesa em três momentos: gravar vídeo
+          dentro da sua empresa, sentar junto quando a conversa trava por
+          mensagem, e entender o calendário do comércio da região — as datas que
+          movimentam a cidade não são as mesmas de uma capital.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-2xl font-bold sm:text-3xl">
+          Como o atendimento funciona na prática
+        </h2>
+        <p class="text-lg text-muted">
+          Começa com uma conversa de entendimento, sem custo, presencial em{' '}
+          {site.city} ou por chamada. A partir dela montamos o escopo e a
+          proposta. Aprovado o projeto, o dia a dia corre por WhatsApp e
+          chamadas, com reuniões presenciais quando o assunto pede e gravações
+          agendadas na sua empresa.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-2xl font-bold sm:text-3xl">
+          Empresa da região não precisa parecer pequena
+        </h2>
+        <p class="text-lg text-muted">
+          A maior parte dos negócios daqui vende por indicação e por Instagram,
+          e isso funciona — até o ponto em que a empresa cresce e a indicação
+          não dá mais conta. É aí que posicionamento, site e tráfego pago
+          entram: não para substituir o boca a boca, mas para que quem ouviu
+          falar da sua empresa encontre algo à altura quando for procurar.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section>
+    <div class="space-y-8">
+      <div class="max-w-2xl space-y-3">
+        <h2 class="text-2xl font-bold sm:text-3xl">
+          Serviços para empresas de {site.city} e região
+        </h2>
+        <p class="text-lg text-muted">
+          Cada serviço funciona sozinho e rende mais combinado com os outros.
+        </p>
+      </div>
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {servicos.map((servico) => (
+          <li>
+            <a
+              href={`/servicos/${servico.slug}/`}
+              class="flex h-full flex-col gap-2 rounded-card border border-line p-5 transition-colors duration-150 ease-out hover:border-brand-300 hover:bg-brand-50"
+            >
+              <Icon
+                name={servico.icon}
+                class="size-7 text-brand-600"
+                aria-hidden="true"
+              />
+              <span class="font-semibold">{servico.title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+
+  <Section tone="alt">
+    <div class="mx-auto max-w-3xl space-y-6">
+      <h2 class="text-2xl font-bold sm:text-3xl">Cidades atendidas</h2>
+      <p class="text-lg text-muted">
+        A base é {site.city}. O atendimento presencial cobre os municípios da{' '}
+        {site.region.fullName}:
+      </p>
+      <ul class="flex flex-wrap gap-2">
+        {site.areaServed.map((cidade) => (
+          <li class="rounded-full border border-line bg-surface px-3 py-1 text-sm">
+            {cidade}
+          </li>
+        ))}
+      </ul>
+      <p class="text-muted">
+        Fora da região, o atendimento é remoto — com deslocamento combinado na
+        proposta quando o projeto exige presença.
+      </p>
+    </div>
+  </Section>
+
+  <Section>
+    <div class="mx-auto max-w-3xl space-y-8">
+      <h2 class="text-2xl font-bold sm:text-3xl">Perguntas frequentes</h2>
+      <dl class="space-y-6">
+        {faq.map((item) => (
+          <div class="space-y-2 border-b border-line pb-6 last:border-0">
+            <dt class="text-lg font-semibold">{item.q}</dt>
+            <dd class="text-muted">{item.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </Section>
+
+  <CtaBanner
+    id="contato"
+    title={`Vamos conversar sobre a sua empresa em ${site.city}?`}
+    text="Conte o momento da sua marca e a gente desenha o próximo passo junto, sem compromisso."
+    label={site.cta.label}
+    href={site.cta.href}
+  />
+</BaseLayout>
