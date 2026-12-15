@@ -16,7 +16,7 @@ const jsonLd = {
       '@type': 'Blog',
       '@id': `${url}#blog`,
       url,
-      name: `Conteúdos | ${site.name}`,
+      name: `Blog | ${site.name}`,
       inLanguage: site.locale,
       isPartOf: { '@id': `${site.url}/#website` },
       publisher: { '@id': `${site.url}/#organization` },
@@ -33,7 +33,7 @@ const jsonLd = {
       '@id': `${url}#breadcrumb`,
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Início', item: site.url },
-        { '@type': 'ListItem', position: 2, name: 'Conteúdos', item: url },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: url },
       ],
     },
   ],
@@ -41,7 +41,7 @@ const jsonLd = {
 ---
 
 <BaseLayout
-  title="Conteúdos"
+  title="Blog"
   description={`Artigos sobre marketing digital, tráfego pago, SEO local e presença online, pela equipe da ${site.name}, em ${site.city} (${site.region.state}).`}
   intro={false}
 >
@@ -59,13 +59,11 @@ const jsonLd = {
       <span aria-hidden="true" class="mx-2">
         /
       </span>
-      <span class="text-ink">Conteúdos</span>
+      <span class="text-ink">Blog</span>
     </nav>
 
     <div class="max-w-2xl space-y-5">
-      <h1 class="text-4xl leading-[1.1] font-extrabold sm:text-5xl">
-        Conteúdos
-      </h1>
+      <h1 class="text-4xl leading-[1.1] font-extrabold sm:text-5xl">Blog</h1>
       <p class="text-lg text-muted">
         O que a gente aprende atendendo empresas de {site.city} e região,
         escrito em português claro: tráfego pago, SEO local, redes sociais e
@@ -84,7 +82,9 @@ const jsonLd = {
         ))}
       </ul>
     ) : (
-      <p class="text-lg text-muted">Os primeiros conteúdos estão a caminho.</p>
+      <p class="text-lg text-muted">
+        As primeiras publicações estão a caminho.
+      </p>
     )}
   </Section>
 

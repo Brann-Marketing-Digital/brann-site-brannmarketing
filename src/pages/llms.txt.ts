@@ -30,12 +30,12 @@ export const GET: APIRoute = async () => {
     `- [Início](${site.url}/): apresentação da agência, serviços, equipe e contato.`,
     `- [Serviços](${site.url}/servicos/): lista completa dos serviços.`,
     `- [Marketing digital em ${site.city}](${site.url}/marketing-digital-tubarao/): atendimento na cidade e na ${site.region.fullName}, cidades atendidas e perguntas frequentes.`,
-    `- [Conteúdos](${site.url}/blog/): artigos sobre marketing digital, tráfego pago e SEO local.`,
+    `- [Blog](${site.url}/blog/): artigos sobre marketing digital, tráfego pago e SEO local.`,
     `- [Política de privacidade](${site.url}/politica-de-privacidade/): tratamento de dados e cookies.`,
     '',
     ...(posts.length > 0
       ? [
-          '## Conteúdos',
+          '## Blog',
           '',
           ...posts.map(
             (post) =>
