@@ -7,6 +7,10 @@ interface Props {
   id?: string;
   title?: string;
   intro?: string;
+  /**
+   * Fundo da faixa. Na home precisa vir como "default": a seção de equipe,
+   * logo acima, é sempre "alt", e duas faixas claras seguidas se fundem.
+   */
   tone?: 'default' | 'alt';
   /** Quantos posts mostrar. Três fecham a linha no desktop. */
   limit?: number;
@@ -16,7 +20,7 @@ const {
   id,
   title = 'Blog',
   intro = 'Material para entender o que está por trás das decisões de marketing do seu negócio.',
-  tone = 'alt',
+  tone = 'default',
   limit = 3,
 } = Astro.props;
 
