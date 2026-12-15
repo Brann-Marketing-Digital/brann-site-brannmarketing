@@ -33,8 +33,24 @@
 }
 
 @layer base {
+  :root {
+    /* Altura do cabeçalho fixo (h-16 / md:h-20 no Header). */
+    --header-h: 4rem;
+  }
+
+  @media (width >= 48rem) {
+    :root {
+      --header-h: 5rem;
+    }
+  }
+
   html {
     scroll-behavior: smooth;
+  }
+
+  /* O cabeçalho é sticky: sem isso ele cobre o topo da seção alvo. */
+  main [id] {
+    scroll-margin-top: calc(var(--header-h) + 1.5rem);
   }
 
   body {
@@ -55,6 +71,90 @@
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
+    }
+  }
+}
+
+/* ---------- Camada de movimento ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 520ms ease-out,
+      transform 520ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  [data-reveal][data-shown] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Grupo: o container não se move, os filhos entram em cascata. */
+  [data-reveal='group'] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  [data-reveal='group'] > * {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 460ms ease-out,
+      transform 460ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  [data-reveal='group'][data-shown] > * {
+    opacity: 1;
+    transform: none;
+  }
+
+  [data-reveal='group'] > *:nth-child(1) { transition-delay: 0ms; }
+  [data-reveal='group'] > *:nth-child(2) { transition-delay: 55ms; }
+  [data-reveal='group'] > *:nth-child(3) { transition-delay: 110ms; }
+  [data-reveal='group'] > *:nth-child(4) { transition-delay: 165ms; }
+  [data-reveal='group'] > *:nth-child(5) { transition-delay: 220ms; }
+  [data-reveal='group'] > *:nth-child(6) { transition-delay: 275ms; }
+  [data-reveal='group'] > *:nth-child(7) { transition-delay: 330ms; }
+  [data-reveal='group'] > *:nth-child(8) { transition-delay: 385ms; }
+
+  /* Pincelada: o container fica parado, as camadas internas fazem o trabalho. */
+  [data-reveal='paint'] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  /* Corte: a imagem é descoberta de baixo para cima. */
+  [data-reveal='clip'] {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 760ms cubic-bezier(0.77, 0, 0.175, 1);
+  }
+
+  [data-reveal='clip'][data-shown] {
+    clip-path: inset(0 0 0 0);
+  }
+
+  [data-parallax] {
+    transform: translate3d(0, var(--shift, 0), 0);
+    will-change: transform;
+  }
+
+  /* Faixa de serviços em movimento contínuo. */
+  .marquee-track {
+    animation: marquee 38s linear infinite;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
     }
   }
 }

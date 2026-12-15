@@ -27,9 +27,9 @@ const photo =
 
 /** Vídeos em public/videos (mp4 sem áudio + poster jpg com o mesmo nome). */
 const clips = [
-  { name: 'hero-cenario', position: 'top-0 right-0 w-[66%]' },
-  { name: 'hero-camera', position: 'top-[26%] left-0 z-10 w-[48%]' },
-  { name: 'hero-celular', position: 'right-[4%] bottom-0 z-20 w-[54%]' },
+  { name: 'hero-cenario', position: 'top-0 right-0 w-[66%]', rate: '-0.06' },
+  { name: 'hero-camera', position: 'top-[26%] left-0 z-10 w-[48%]', rate: '0.05' },
+  { name: 'hero-celular', position: 'right-[4%] bottom-0 z-20 w-[54%]', rate: '-0.03' },
 ];
 ---
 
@@ -58,7 +58,7 @@ const clips = [
       </h1>
       <p class="max-w-xl text-lg text-white/70">{text}</p>
       <div class="pt-2">
-        <WhatsAppButton dark>
+        <WhatsAppButton id="whatsapp-hero" dark>
           <Button href="#servicos" variant="outline-light" size="lg">
             Ver serviços
             <Icon name="ph:arrow-down-bold" class="size-4" />
@@ -82,6 +82,7 @@ const clips = [
           loop
           playsinline
           preload="metadata"
+          data-parallax={clip.rate}
           class:list={[photo, 'aspect-[4/3]', clip.position]}
         />
       ))}

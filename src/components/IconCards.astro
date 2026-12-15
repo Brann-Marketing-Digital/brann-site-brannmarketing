@@ -26,24 +26,24 @@ const { id, title, intro, items, tone = 'default', columns = 3 } = Astro.props;
     <h2 class="text-3xl font-bold sm:text-4xl">{title}</h2>
     {intro && <p class="text-lg text-muted">{intro}</p>}
   </div>
-  <ul class="flex flex-wrap justify-center gap-x-5 gap-y-12 pt-6">
+  <ul data-reveal="group" class="flex flex-wrap justify-center gap-x-5 gap-y-12 pt-6">
     {items.map((item) => (
       <li
         class:list={[
-          'group relative flex w-full flex-col gap-2 rounded-card border border-line bg-white px-6 pt-12 pb-6 transition duration-200 hover:-translate-y-1 hover:border-brand-600 hover:bg-brand-600 hover:shadow-xl hover:shadow-brand-600/20 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-[calc(50%-0.625rem)]',
+          'card group relative flex w-full flex-col gap-2 rounded-card border border-line bg-white px-6 pt-12 pb-6 sm:w-[calc(50%-0.625rem)]',
           columns === 4
             ? 'lg:w-[calc(25%-0.9375rem)]'
             : 'lg:w-[calc(33.333%-0.8334rem)]',
         ]}
       >
-        <span class="absolute top-0 left-6 grid size-14 -translate-y-1/2 place-items-center rounded-full bg-brand-600 text-white shadow-lg shadow-brand-600/30 transition-colors duration-200 group-hover:bg-white group-hover:text-brand-600">
+        <span class="card-icon absolute top-0 left-6 grid size-14 -translate-y-1/2 place-items-center rounded-full bg-brand-600 text-white shadow-lg shadow-brand-600/30">
           <Icon name={item.icon} class="size-8" />
         </span>
-        <h3 class="text-lg font-bold transition-colors duration-200 group-hover:text-white">
+        <h3 class="text-lg font-bold">
           {item.title}
         </h3>
         {item.text && (
-          <p class="text-muted transition-colors duration-200 group-hover:text-white/90">
+          <p class="text-muted">
             {item.text}
           </p>
         )}
@@ -51,3 +51,35 @@ const { id, title, intro, items, tone = 'default', columns = 3 } = Astro.props;
     ))}
   </ul>
 </Section>
+
+<style>
+  .card {
+    transition:
+      transform 220ms cubic-bezier(0.23, 1, 0.32, 1),
+      border-color 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .card-icon {
+    transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--color-brand-300);
+      box-shadow: 0 18px 40px -24px oklch(0.58 0.205 34 / 0.55);
+    }
+
+    .card:hover .card-icon {
+      transform: translateY(-50%) scale(1.08) rotate(-4deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card,
+    .card-icon {
+      transition: none;
+    }
+  }
+</style>

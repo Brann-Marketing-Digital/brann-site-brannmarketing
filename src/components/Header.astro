@@ -8,18 +8,16 @@ import { site } from '../config/site';
 const instagram = site.social.find((item) => item.label === 'Instagram');
 ---
 
-<header class="sticky top-0 z-40 border-b border-line bg-white/90 backdrop-blur">
+<header id="site-header" class="sticky top-0 z-40">
   <Container class="flex h-16 items-center justify-between gap-6 md:h-20">
     <a href="/" aria-label={`${site.name} - página inicial`}>
       <Logo class="w-32 sm:w-36 md:w-54" />
     </a>
 
-    <nav aria-label="Principal" class="hidden items-center gap-8 md:flex">
+    <nav aria-label="Principal" class="nav hidden items-center md:flex" data-nav>
+      <span class="nav-pill" aria-hidden="true" data-nav-pill></span>
       {site.nav.map((item) => (
-        <a
-          href={item.href}
-          class="text-sm font-medium text-muted transition-colors hover:text-brand-700"
-        >
+        <a href={item.href} class="nav-link" data-nav-link>
           {item.label}
         </a>
       ))}
@@ -32,7 +30,7 @@ const instagram = site.social.find((item) => item.label === 'Instagram');
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Instagram da Brann (abre em nova aba)"
-          class="grid size-10 place-items-center rounded-full text-ink transition-colors hover:bg-brand-50 hover:text-brand-700"
+          class="icon-link grid size-10 place-items-center rounded-full text-ink"
         >
           <Icon name={instagram.icon} class="size-5" />
         </a>
@@ -43,7 +41,7 @@ const instagram = site.social.find((item) => item.label === 'Instagram');
       <button
         type="button"
         id="menu-toggle"
-        class="rounded-md p-2 text-ink md:hidden"
+        class="rounded-md p-2 text-ink transition-transform duration-150 ease-out active:scale-95 md:hidden"
         aria-expanded="false"
         aria-controls="menu-mobile"
         aria-label="Abrir menu"
@@ -54,16 +52,12 @@ const instagram = site.social.find((item) => item.label === 'Instagram');
     </div>
   </Container>
 
-  <nav
-    id="menu-mobile"
-    aria-label="Menu mobile"
-    class="hidden border-t border-line bg-white md:hidden"
-  >
+  <nav id="menu-mobile" aria-label="Menu mobile" class="menu-mobile md:hidden">
     <Container class="flex flex-col gap-1 py-4">
       {site.nav.map((item) => (
         <a
           href={item.href}
-          class="rounded-md px-2 py-3 text-base font-medium hover:bg-brand-50"
+          class="rounded-md px-2 py-3 text-base font-medium transition-colors duration-150 hover:bg-brand-50 hover:text-brand-700"
         >
           {item.label}
         </a>
@@ -75,13 +69,227 @@ const instagram = site.social.find((item) => item.label === 'Instagram');
   </nav>
 </header>
 
+<style>
+  /* Curvas fortes: as nativas do CSS são fracas demais. */
+  #site-header {
+    --ease-move: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+    background: color-mix(in oklab, var(--color-surface) 82%, transparent);
+    border-bottom: 1px solid transparent;
+    backdrop-filter: blur(12px);
+    transition:
+      background-color 200ms ease,
+      border-color 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  /* A borda só aparece quando há conteúdo passando por baixo. */
+  #site-header[data-scrolled] {
+    background: color-mix(in oklab, var(--color-surface) 97%, transparent);
+    border-bottom-color: var(--color-line);
+    box-shadow: 0 1px 14px -8px oklch(0 0 0 / 0.4);
+  }
+
+  .nav {
+    position: relative;
+  }
+
+  .nav-link {
+    position: relative;
+    z-index: 1;
+    border-radius: 9999px;
+    padding: 0.5rem 0.875rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-muted);
+    transition: color 150ms ease;
+  }
+
+  .nav-link[aria-current='true'] {
+    color: var(--color-brand-700);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .nav-link:hover {
+      color: var(--color-brand-700);
+    }
+
+    .icon-link {
+      transition:
+        background-color 150ms ease,
+        color 150ms ease;
+    }
+
+    .icon-link:hover {
+      background-color: var(--color-brand-50);
+      color: var(--color-brand-700);
+    }
+  }
+
+  /* Uma única pílula que desliza entre os itens. */
+  .nav-pill {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: var(--pill-w, 0);
+    height: var(--pill-h, 0);
+    border-radius: 9999px;
+    background: var(--color-brand-50);
+    box-shadow: inset 0 0 0 1px var(--color-brand-200);
+    opacity: 0;
+    transform: translate3d(var(--pill-x, 0), -50%, 0);
+    pointer-events: none;
+    transition:
+      transform 220ms var(--ease-move),
+      width 220ms var(--ease-move),
+      opacity 160ms ease-out;
+  }
+
+  .nav-pill[data-visible] {
+    opacity: 1;
+  }
+
+  /* Posicionamento inicial e reposicionamento no resize: sem deslizar. */
+  .nav-pill[data-instant] {
+    transition: none;
+  }
+
+  .menu-mobile {
+    display: grid;
+    grid-template-rows: 0fr;
+    border-top: 1px solid transparent;
+    background: var(--color-surface);
+    transition:
+      grid-template-rows 240ms var(--ease-drawer),
+      border-color 240ms ease;
+  }
+
+  .menu-mobile > :global(div) {
+    overflow: hidden;
+    visibility: hidden;
+    transition: visibility 240ms;
+  }
+
+  .menu-mobile[data-open] {
+    grid-template-rows: 1fr;
+    border-top-color: var(--color-line);
+  }
+
+  .menu-mobile[data-open] > :global(div) {
+    visibility: visible;
+  }
+
+  /* Menos movimento: mantém cor e opacidade, corta deslocamento. */
+  @media (prefers-reduced-motion: reduce) {
+    .nav-pill {
+      transition: opacity 160ms ease;
+    }
+
+    .menu-mobile,
+    .menu-mobile > :global(div) {
+      transition: none;
+    }
+  }
+</style>
+
 <script>
+  const header = document.getElementById('site-header');
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  const pill = document.querySelector<HTMLElement>('[data-nav-pill]');
+  const links = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'),
+  );
+
+  /* Borda do cabeçalho conforme a rolagem. */
+  const syncScrolled = () => {
+    header?.toggleAttribute('data-scrolled', window.scrollY > 8);
+  };
+  syncScrolled();
+  window.addEventListener('scroll', syncScrolled, { passive: true });
+
+  /* Pílula: seção ativa, com desvio no hover. */
+  let activeLink: HTMLAnchorElement | null = null;
+
+  function movePill(link: HTMLAnchorElement | null, instant = false) {
+    if (!pill || !link) return;
+    if (instant) pill.setAttribute('data-instant', '');
+    pill.style.setProperty('--pill-x', `${link.offsetLeft}px`);
+    pill.style.setProperty('--pill-w', `${link.offsetWidth}px`);
+    pill.style.setProperty('--pill-h', `${link.offsetHeight}px`);
+    pill.setAttribute('data-visible', '');
+    if (instant) {
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => pill.removeAttribute('data-instant')),
+      );
+    }
+  }
+
+  function restPill(instant = false) {
+    if (activeLink) movePill(activeLink, instant);
+    else pill?.removeAttribute('data-visible');
+  }
+
+  function setActive(link: HTMLAnchorElement | null) {
+    if (link === activeLink) return;
+    activeLink = link;
+    links.forEach((item) =>
+      item.setAttribute('aria-current', String(item === link)),
+    );
+    restPill();
+  }
+
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    links.forEach((link) =>
+      link.addEventListener('pointerenter', () => movePill(link)),
+    );
+    nav?.addEventListener('pointerleave', () => restPill());
+  }
+  links.forEach((link) => {
+    link.addEventListener('focus', () => movePill(link));
+    link.addEventListener('blur', () => restPill());
+  });
+
+  /* Qual seção está no meio da tela. */
+  const watched = links
+    .map((link) => {
+      const id = link.getAttribute('href')?.split('#')[1];
+      const section = id ? document.getElementById(id) : null;
+      return section ? { link, section } : null;
+    })
+    .filter((item): item is { link: HTMLAnchorElement; section: HTMLElement } =>
+      Boolean(item),
+    );
+
+  /* A última seção que já passou do meio da tela continua ativa: assim a
+     pílula não pisca nos blocos sem id entre "Serviços" e "Equipe". */
+  function syncActive() {
+    if (!watched.length) return;
+    const line = window.scrollY + window.innerHeight * 0.4;
+    let current: HTMLAnchorElement | null = null;
+    for (const item of watched) {
+      if (item.section.offsetTop <= line) current = item.link;
+    }
+    setActive(current);
+  }
+
+  if (watched.length) {
+    syncActive();
+    window.addEventListener('scroll', syncActive, { passive: true });
+  }
+
+  window.addEventListener('resize', () => {
+    syncActive();
+    restPill(true);
+  });
+
+  /* Menu mobile. */
   const toggle = document.getElementById('menu-toggle');
   const menu = document.getElementById('menu-mobile');
 
   function setOpen(open: boolean) {
     if (!toggle || !menu) return;
-    menu.classList.toggle('hidden', !open);
+    menu.toggleAttribute('data-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
     toggle

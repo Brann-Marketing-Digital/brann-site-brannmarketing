@@ -6,6 +6,7 @@ import IconCards from '../components/IconCards.astro';
 import FeatureBlock from '../components/FeatureBlock.astro';
 import TeamSection from '../components/TeamSection.astro';
 import CtaBanner from '../components/CtaBanner.astro';
+import Marquee from '../components/Marquee.astro';
 import { site } from '../config/site';
 import fotoRedes from '../assets/servicos/gestao-redes-sociais.jpg';
 import fotoSite from '../assets/servicos/criacao-site.jpg';
@@ -69,6 +70,7 @@ const equipe = [
     highlight="posicionamento e resultado"
     text="Estratégia de verdade, desenhada para o momento, os objetivos e o mercado do seu negócio. Mais do que entregar serviços, entregamos direção, organização e resultado."
   />
+  <Marquee items={servicos.map((item) => item.title)} />
   <AboutSection
     id="sobre"
     title="Uma agência que faz diferente"
@@ -201,6 +203,7 @@ const equipe = [
     members={equipe}
   />
   <CtaBanner
+    id="contato"
     title="Fale conosco!"
     text="Conte para a gente o momento da sua marca e vamos desenhar o próximo passo juntos."
     label={site.cta.label}

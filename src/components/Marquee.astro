@@ -1,0 +1,23 @@
+---
+interface Props {
+  items: string[];
+}
+
+const { items } = Astro.props;
+/* Duas cópias lado a lado: ao deslocar 50% o laço fica invisível. */
+const loop = [...items, ...items];
+---
+
+<div
+  class="marquee overflow-hidden border-y border-line bg-surface-alt py-4"
+  aria-hidden="true"
+>
+  <ul class="marquee-track flex w-max items-center gap-10 pr-10">
+    {loop.map((item) => (
+      <li class="flex shrink-0 items-center gap-10 text-sm font-semibold tracking-wide text-muted uppercase">
+        {item}
+        <span class="size-1.5 rounded-full bg-brand-600/50"></span>
+      </li>
+    ))}
+  </ul>
+</div>

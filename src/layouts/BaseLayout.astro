@@ -42,5 +42,52 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <Footer />
+    <script>
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* Revelação na rolagem: subida, stagger ou corte. */
+      const targets = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if (calm) {
+        targets.forEach((el) => el.setAttribute('data-shown', ''));
+      } else {
+        const io = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.setAttribute('data-shown', '');
+              obs.unobserve(entry.target);
+            });
+          },
+          { rootMargin: '0px 0px -12% 0px' },
+        );
+        targets.forEach((el) => io.observe(el));
+      }
+
+      /* Parallax do hero: as peças andam em ritmos diferentes. */
+      const layers = Array.from(
+        document.querySelectorAll<HTMLElement>('[data-parallax]'),
+      );
+      if (!calm && layers.length) {
+        let ticking = false;
+        const apply = () => {
+          const y = window.scrollY;
+          layers.forEach((layer) => {
+            const rate = Number(layer.dataset.parallax ?? 0);
+            layer.style.setProperty('--shift', `${(y * rate).toFixed(2)}px`);
+          });
+          ticking = false;
+        };
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(apply);
+          },
+          { passive: true },
+        );
+        apply();
+      }
+    </script>
   </body>
 </html>

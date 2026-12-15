@@ -1,6 +1,5 @@
 /**
- * Dados do cliente em um só lugar.
- * Tudo aqui é placeholder: substitua antes de publicar.
+ * Dados da Brann em um só lugar.
  */
 
 export interface NavLink {
@@ -29,15 +28,12 @@ export const site = {
   tagline: 'Presença digital com posicionamento e resultado.',
   description:
     'Agência de marketing digital: redes sociais, criação de sites, identidade visual e produção de vídeos, com estratégia e resultado.',
-  url: 'https://exemplo.com.br',
+  url: 'https://brannmarketing.com.br',
   locale: 'pt-BR',
 
   contact: {
-    email: '[email@empresa.com.br]',
-    phone: '[(00) 00000-0000]',
     whatsapp: whatsappUrl,
     whatsappDisplay: '+55 48 99841-0334',
-    address: '[Endereço da empresa]',
   },
 
   cta: {
@@ -59,8 +55,6 @@ export const site = {
       href: 'https://www.instagram.com/brannmarketing/',
       icon: 'simple-icons:instagram',
     },
-    { label: 'LinkedIn', href: '#', icon: 'simple-icons:linkedin' },
-    { label: 'X', href: '#', icon: 'simple-icons:x' },
   ] satisfies SocialLink[],
 
   footerColumns: [
