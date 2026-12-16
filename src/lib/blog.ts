@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { ilustracoes, type Ilustracao } from './imagens';
 
 export type Post = CollectionEntry<'blog'>;
 
@@ -31,4 +32,14 @@ export function formatDate(date: Date): string {
 /** Data no formato que o atributo datetime do <time> espera. */
 export function isoDate(date: Date): string {
   return date.toISOString().slice(0, 10);
+}
+
+/**
+ * Capa do post: a foto própria quando existe; senão, a ilustração do serviço
+ * relacionado. Sem nenhuma das duas, o post fica sem imagem.
+ */
+export function getCapa(post: Post): Ilustracao | undefined {
+  const { cover, coverAlt, title, servico } = post.data;
+  if (cover) return { src: cover, alt: coverAlt ?? title };
+  return servico ? ilustracoes[servico] : undefined;
 }

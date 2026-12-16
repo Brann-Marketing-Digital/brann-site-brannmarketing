@@ -1,8 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { Post } from '../lib/blog';
-import { formatDate, isoDate } from '../lib/blog';
-import { ilustracoes } from '../lib/imagens';
+import { formatDate, getCapa, isoDate } from '../lib/blog';
 
 interface Props {
   post: Post;
@@ -11,23 +10,20 @@ interface Props {
 }
 
 const { post, as: Tag = 'h2' } = Astro.props;
-const { title, description, pubDate, category, servico } = post.data;
+const { title, description, pubDate, category } = post.data;
 
-/**
- * Imagem de capa: a ilustração do serviço que o post trata. Nenhuma imagem
- * nova entra no site — são as mesmas da home e das páginas de serviço.
- */
-const ilustracao = servico ? ilustracoes[servico] : undefined;
+/** Foto de capa do post, ou a ilustração do serviço relacionado. */
+const capa = getCapa(post);
 ---
 
 <a
   href={`/blog/${post.id}/`}
   class="card flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface transition-colors duration-150 ease-out hover:border-brand-300"
 >
-  {ilustracao && (
+  {capa && (
     <div class="aspect-[16/9] overflow-hidden bg-surface-alt">
       <Image
-        src={ilustracao.src}
+        src={capa.src}
         alt=""
         width={640}
         height={360}

@@ -1,12 +1,19 @@
 ---
 import { render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Section from '../../components/Section.astro';
 import CtaBanner from '../../components/CtaBanner.astro';
 import PostCard from '../../components/PostCard.astro';
 import { site } from '../../config/site';
 import { servicos } from '../../config/servicos';
-import { getPosts, formatDate, isoDate, type Post } from '../../lib/blog';
+import {
+  getPosts,
+  getCapa,
+  formatDate,
+  isoDate,
+  type Post,
+} from '../../lib/blog';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -35,6 +42,12 @@ const outros = (await getPosts())
   .filter((outro) => outro.id !== post.id)
   .slice(0, 3);
 
+/** Capa do post. Também vira a imagem de compartilhamento, recortada em 1200x630. */
+const capa = getCapa(post);
+const og = capa
+  ? await getImage({ src: capa.src, width: 1200, height: 630, format: 'jpg' })
+  : undefined;
+
 const url = new URL(`/blog/${post.id}/`, site.url).href;
 const blogUrl = new URL('/blog/', site.url).href;
 const orgId = `${site.url}/#organization`;
@@ -55,7 +68,7 @@ const jsonLd = {
       publisher: { '@id': orgId },
       isPartOf: { '@id': `${blogUrl}#blog` },
       mainEntityOfPage: { '@id': `${url}#post` },
-      image: new URL(site.ogImage, site.url).href,
+      image: new URL(og?.src ?? site.ogImage, site.url).href,
       articleSection: category,
     },
     {
@@ -71,7 +84,13 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout title={title} {description} intro={false} ogType="article">
+<BaseLayout
+  title={title}
+  {description}
+  intro={false}
+  ogType="article"
+  image={og?.src}
+>
   <script
     slot="head"
     type="application/ld+json"
@@ -116,6 +135,20 @@ const jsonLd = {
           </p>
         )}
       </header>
+
+      {capa && (
+        <Image
+          src={capa.src}
+          alt={capa.alt}
+          width={1344}
+          height={756}
+          widths={[672, 1344]}
+          sizes="(min-width: 42rem) 42rem, 100vw"
+          loading="eager"
+          fetchpriority="high"
+          class="mt-10 aspect-[16/9] w-full rounded-card bg-surface-alt object-cover"
+        />
+      )}
 
       <div class="post-body mt-10">
         <Content />
