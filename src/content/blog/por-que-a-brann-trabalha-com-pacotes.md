@@ -1,7 +1,7 @@
 ---
 title: 'Pacote sob medida: por que a Brann não vende combo fechado'
 description: 'Muita agência vende um combo cheio de itens que o cliente usa no primeiro mês e depois só paga. Veja como a Brann divide o trabalho em pacotes que duram o tempo que você precisa.'
-pubDate: 2026-12-15T10:00:00
+pubDate: 2026-12-01T09:00:00
 category: 'Como trabalhamos'
 cover: './capas/pacotes.jpg'
 coverAlt: 'Mão segurando um caderno com anotações de plano de negócio, cronograma e marketing'

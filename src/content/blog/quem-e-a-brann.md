@@ -1,7 +1,7 @@
 ---
 title: 'Quem é a Brann, agência de marketing digital de Tubarão'
 description: 'Fundada em 2021 em Tubarão (SC), a Brann nasceu para fazer marketing sob medida. Conheça quem está à frente, o que fazemos e onde atendemos.'
-pubDate: 2026-12-15T11:00:00
+pubDate: 2026-11-17T09:00:00
 category: 'Sobre a Brann'
 cover: './capas/quem-e-a-brann.jpg'
 coverAlt: 'Pessoa fazendo anotações em um caderno ao lado de um notebook, diante de uma parede laranja'
