@@ -1,6 +1,6 @@
 ---
-title: 'Por que a Brann trabalha com pacotes, e não com serviço avulso'
-description: 'Planejamento único, uma equipe só e peças que se aproveitam entre si. Entenda por que o pacote rende mais e custa menos do que contratar cada serviço separado.'
+title: 'Pacote sob medida: por que a Brann não vende combo fechado'
+description: 'Muita agência vende um combo cheio de itens que o cliente usa no primeiro mês e depois só paga. Veja como a Brann divide o trabalho em pacotes que duram o tempo que você precisa.'
 pubDate: 2026-12-15T10:00:00
 category: 'Como trabalhamos'
 cover: './capas/pacotes.jpg'
@@ -8,40 +8,46 @@ coverAlt: 'Mão segurando um caderno com anotações de plano de negócio, crono
 coverCredit: 'Mikael Blomkvist, via Pexels'
 ---
 
-O jeito mais comum de uma empresa contratar marketing é por partes: alguém para as redes sociais, um designer para as artes, outra pessoa para os anúncios, o site com um terceiro. Funciona — mas sai caro e ninguém olha o todo.
+O modelo mais comum no mercado de marketing é o **combo fechado**: um pacote grande, com muitos serviços juntos, por um valor mensal fixo e um contrato longo. Parece completo — e é justamente aí que mora o problema.
 
-Na Brann, trabalhamos com **pacotes**. Veja o porquê.
+## O problema do combo fechado
 
-## O problema de contratar cada coisa separada
+Imagine um combo de 12 meses com logo, site, posts, vídeos e anúncios.
 
-- **Você paga o planejamento várias vezes.** Cada fornecedor precisa entender o seu negócio do zero, e esse tempo entra na conta de todos.
-- **Ninguém responde pelo resultado.** Se a venda não veio, a culpa é do anúncio, do post ou do site? Cada um aponta para o outro.
-- **As peças não conversam.** O post tem uma cara, o anúncio outra, o site uma terceira. O cliente não reconhece a marca.
-- **Você vira o gerente do projeto.** Repassa informação, cobra prazo e junta as pontas — no tempo que deveria estar vendendo.
+- **Algumas entregas acontecem uma vez só.** O logo e o site ficam prontos no primeiro ou segundo mês. Nos dez meses seguintes, o valor deles continua embutido na mensalidade.
+- **Você paga pelo que não usa.** Vídeo todo mês quando a empresa precisava de três; anúncio rodando quando o produto estava em falta.
+- **O pacote não acompanha o negócio.** A empresa muda, a demanda muda, e o combo continua igual até o fim do contrato.
+- **No fim, a sensação é de desperdício.** O cliente sente que pagou mais do que recebeu — e com razão.
 
-## O que é um pacote na Brann
+## Como a Brann faz
 
-Não é um combo de prateleira, igual para todo mundo. O pacote é **montado depois da conversa de entendimento**, juntando os serviços que fazem sentido para o momento da sua empresa.
+Em vez de um combo único, dividimos o trabalho em **vários pacotes menores**, cada um com a duração que a sua demanda pede.
 
-Uma loja que precisa vender mais no mês que vem pede uma combinação. Uma marca que está nascendo pede outra.
+- **Pacotes de entrega única**, que terminam quando o trabalho fica pronto. Exemplo: [identidade visual](/servicos/identidade-visual/) e [criação de site](/servicos/criacao-de-sites/).
+- **Pacotes contínuos**, que seguem mês a mês enquanto fizerem sentido. Exemplo: [gestão de redes sociais](/servicos/gestao-de-redes-sociais/) e [tráfego pago](/servicos/trafego-pago/).
+- **Pacotes por período**, para uma fase específica: um lançamento, uma temporada, uma campanha.
 
-## Por que sai mais em conta
+Cada um pode ser **estendido, reduzido ou encerrado** conforme a empresa evolui. Você paga pelo que está usando, pelo tempo que está usando.
 
-- **Um planejamento serve a tudo.** O mesmo estudo do seu negócio orienta as redes, os anúncios e o site.
-- **Uma gravação rende para vários canais.** A diária de vídeo alimenta o Instagram, os anúncios e a página de vendas.
-- **Uma peça vira várias.** A arte do post se adapta para criativo de anúncio, sem começar do zero.
-- **Uma equipe, uma reunião, um calendário.** Menos horas gastas em alinhamento, mais horas em entrega.
+## Na prática
 
-O que se economiza em retrabalho volta para você como preço menor ou mais entrega pelo mesmo valor.
+Uma empresa que está começando pode precisar de identidade visual e site agora, e de redes sociais depois que a marca estiver pronta.
 
-## O que muda no seu dia a dia
+No combo fechado, ela pagaria por tudo junto, o ano inteiro. Na Brann:
 
-- **Um contato só** para tudo o que é marketing.
-- **Um responsável pelo resultado**, que enxerga o caminho inteiro: do primeiro contato com a marca até a mensagem no WhatsApp.
-- **Uma marca coerente** em todo lugar onde o cliente encontra você.
+1. **Meses 1 e 2:** pacote de identidade visual e site. Entregues, encerram.
+2. **A partir do mês 3:** pacote de redes sociais, mês a mês.
+3. **No verão:** um pacote de tráfego pago só para a temporada.
 
-## Quando o serviço único resolve
+Mesmo resultado, sem pagar por entrega que já acabou.
 
-Se a necessidade é pontual — uma identidade visual nova ou um site institucional — um serviço resolve. O pacote compensa quando o marketing precisa **funcionar todo mês**, com várias frentes andando juntas.
+## Por que isso é melhor para você
 
-Pacote não é desconto por volume: é marketing pensado como um todo, e por isso mais eficiente.
+- **Melhor custo-benefício.** Cada real vai para o que a empresa precisa naquele momento.
+- **Flexibilidade.** Precisa de mais? Estende. Precisa de menos? Reduz.
+- **Sob medida de verdade.** O pacote é montado depois da [conversa de entendimento](/blog/quem-e-a-brann/), não escolhido numa tabela.
+- **Cliente mais satisfeito.** Quem sente que paga pelo que recebe fica — e indica.
+
+---
+
+Combo fechado serve para a agência. Pacote sob medida serve para o cliente — e é assim que a Brann trabalha.

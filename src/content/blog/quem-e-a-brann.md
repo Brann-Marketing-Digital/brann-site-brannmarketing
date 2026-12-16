@@ -37,7 +37,7 @@ Os três trabalham apoiados por uma rede de especialistas, chamados conforme o p
 - [Captação de leads](/servicos/captacao-de-leads/)
 - [Ferramentas digitais sob medida](/servicos/ferramentas-digitais/)
 
-Cada serviço funciona sozinho, mas rende mais combinado com os outros. É por isso que [trabalhamos com pacotes](/blog/por-que-a-brann-trabalha-com-pacotes/).
+Em vez de um combo fechado, montamos [pacotes sob medida](/blog/por-que-a-brann-trabalha-com-pacotes/), cada um pelo tempo que a sua empresa precisa.
 
 ## Onde atendemos
 

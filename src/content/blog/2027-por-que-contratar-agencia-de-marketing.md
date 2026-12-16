@@ -26,7 +26,7 @@ Pensar no post, criar a arte, escrever a legenda, responder, anunciar, medir. Fe
 
 ### Uma equipe completa pelo custo de uma pessoa
 
-Marketing pede estratégia, design, vídeo, texto, anúncio e análise. Contratar tudo isso dentro de casa é caro. Na agência, você tem acesso a todas essas funções [num pacote só](/blog/por-que-a-brann-trabalha-com-pacotes/).
+Marketing pede estratégia, design, vídeo, texto, anúncio e análise. Contratar tudo isso dentro de casa é caro. Na agência, você tem acesso a todas essas funções e paga só pelo que usar, com [pacotes sob medida](/blog/por-que-a-brann-trabalha-com-pacotes/).
 
 ### Constância
 
