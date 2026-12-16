@@ -6,8 +6,10 @@
  * e os modelos de IA usam para entender quem é a Brann. As páginas podem somar
  * os próprios nós (Service, BreadcrumbList) pelo slot "head" do BaseLayout.
  *
- * Quando tivermos endereço, telefone fixo e horário, trocar Organization por
- * LocalBusiness e acrescentar address, geo e openingHoursSpecification.
+ * A Brann tem endereço que recebe clientes e horário comercial, então o nó
+ * principal é ProfessionalService (um LocalBusiness, que já é Organization).
+ * Endereço, horário e telefone vêm de site.business e têm de bater com o
+ * Perfil da Empresa no Google.
  */
 import { site } from '../config/site';
 
@@ -38,16 +40,40 @@ const pessoas = equipe.map((p) => ({
   worksFor: { '@id': orgId },
 }));
 
+const { business } = site;
+
 const graph = [
   {
-    '@type': 'Organization',
+    '@type': 'ProfessionalService',
     '@id': orgId,
     name: site.name,
     alternateName: 'Brann',
     url: base,
     description: site.description,
     slogan: site.tagline,
-    foundingDate: site.foundingYear,
+    foundingDate: business.foundingDate,
+    taxID: business.legalId,
+    telephone: site.contact.whatsappDisplay,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: business.address.street,
+      addressLocality: business.address.city,
+      addressRegion: business.address.state,
+      postalCode: business.address.postalCode,
+      addressCountry: business.address.country,
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: business.geo.latitude,
+      longitude: business.geo.longitude,
+    },
+    hasMap: business.mapsUrl,
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: business.hours.days.map((d) => `https://schema.org/${d}`),
+      opens: business.hours.opens,
+      closes: business.hours.closes,
+    },
     logo: {
       '@type': 'ImageObject',
       '@id': `${base}/#logo`,
@@ -56,14 +82,18 @@ const graph = [
       height: 630,
     },
     image: { '@id': `${base}/#logo` },
-    areaServed: site.areaServed.map((cidade) => ({
-      '@type': 'City',
-      name: cidade,
-      containedInPlace: {
-        '@type': 'State',
-        name: site.region.stateName,
-      },
-    })),
+    areaServed: [
+      ...site.areaServed.map((cidade) => ({
+        '@type': 'City',
+        name: cidade,
+        containedInPlace: {
+          '@type': 'State',
+          name: site.region.stateName,
+        },
+      })),
+      // Atendimento remoto (WhatsApp e videochamada) no restante do país.
+      { '@type': 'Country', name: 'Brasil' },
+    ],
     knowsAbout: [
       'Marketing digital',
       'Gestão de redes sociais',
@@ -81,7 +111,12 @@ const graph = [
       availableLanguage: ['pt-BR'],
       areaServed: site.region.country,
     },
-    sameAs: site.social.map((s) => s.href),
+    // Perfis oficiais da Brann, mais o Perfil da Empresa no Google Maps.
+    // O WhatsApp fica de fora: é canal de contato, não perfil.
+    sameAs: [
+      ...site.social.filter((s) => !s.href.includes('wa.me')).map((s) => s.href),
+      business.mapsUrl,
+    ],
     employee: pessoas.map((p) => ({ '@id': p['@id'] })),
   },
   ...pessoas,

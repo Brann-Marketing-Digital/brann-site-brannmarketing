@@ -5,6 +5,7 @@ import Logo from './Logo.astro';
 import { site } from '../config/site';
 
 const year = new Date().getFullYear();
+const { address, hours, mapsUrl, legalId } = site.business;
 ---
 
 <footer class="bg-ink text-white">
@@ -18,6 +19,24 @@ const year = new Date().getFullYear();
         <Logo variant="branco" class="w-40" />
       </a>
       <p class="max-w-xs text-sm text-white/70">{site.tagline}</p>
+      <address class="max-w-xs space-y-1 text-sm not-italic text-white/70">
+        <a
+          href={mapsUrl}
+          class="block transition-colors hover:text-brand-400"
+          target="_blank"
+          rel="noopener"
+        >
+          {address.street} – {address.district}<br />
+          {address.city} – {address.state}, {address.postalCode}
+        </a>
+        <a
+          href={site.contact.whatsapp}
+          class="block transition-colors hover:text-brand-400"
+        >
+          {site.contact.whatsappDisplay}
+        </a>
+        <span class="block">{hours.label}</span>
+      </address>
       <ul class="flex gap-3">
         {site.social.map((item) => (
           <li>
@@ -57,7 +76,7 @@ const year = new Date().getFullYear();
   <div class="border-t border-white/15">
     <Container class="flex flex-col gap-3 py-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
       <p>
-        © {year} {site.name}. Todos os direitos reservados.
+        © {year} {site.name}. CNPJ {legalId}. Todos os direitos reservados.
       </p>
       <ul class="flex flex-wrap gap-x-5 gap-y-1">
         {site.legalLinks.map((link) => (

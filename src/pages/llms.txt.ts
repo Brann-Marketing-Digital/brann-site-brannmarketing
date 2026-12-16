@@ -46,7 +46,11 @@ export const GET: APIRoute = async () => {
       : []),
     '## Contato',
     '',
+    `- Endereço: ${site.business.address.street} – ${site.business.address.district}, ${site.business.address.city} – ${site.business.address.state}, ${site.business.address.postalCode}`,
+    `- Horário: ${site.business.hours.label}`,
     `- WhatsApp: ${site.contact.whatsappDisplay}`,
+    `- Google Maps: ${site.business.mapsUrl}`,
+    `- CNPJ: ${site.business.legalId}`,
     ...site.social
       .filter((s) => !s.href.includes('wa.me'))
       .map((s) => `- ${s.label}: ${s.href}`),

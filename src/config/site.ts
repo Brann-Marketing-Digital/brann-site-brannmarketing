@@ -90,6 +90,34 @@ export const site = {
     whatsappDisplay: '+55 48 99841-0334',
   },
 
+  /**
+   * Dados do negócio local. Têm de ser idênticos ao Perfil da Empresa no
+   * Google (nome, endereço e telefone iguais em todo lugar = NAP consistente).
+   */
+  business: {
+    legalId: '41.210.614/0001-85',
+    foundingDate: '2021-03-15',
+    address: {
+      street: 'Avenida Patrício Lima, nº 601',
+      district: 'Humaitá',
+      city: 'Tubarão',
+      state: 'SC',
+      postalCode: '88704-710',
+      country: 'BR',
+    },
+    /** Coordenadas do pino no Google Maps. */
+    geo: { latitude: -28.4745511, longitude: -49.0107546 },
+    /** Link do Perfil da Empresa no Google Maps. */
+    mapsUrl: 'https://maps.google.com/?cid=6490787909389834340',
+    /** Horário comercial, igual ao do Perfil da Empresa no Google. */
+    hours: {
+      days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '08:00',
+      closes: '18:00',
+      label: 'Segunda a sexta, das 8h às 18h',
+    },
+  },
+
   cta: {
     label: 'Fale conosco',
     href: whatsappUrl,
@@ -109,6 +137,11 @@ export const site = {
       label: 'Instagram',
       href: 'https://www.instagram.com/brannmarketing/',
       icon: 'simple-icons:instagram',
+    },
+    {
+      label: 'Facebook',
+      href: 'https://www.facebook.com/brannmarketing',
+      icon: 'simple-icons:facebook',
     },
   ] satisfies SocialLink[],
 
