@@ -11,7 +11,12 @@ export type Post = CollectionEntry<'blog'>;
  * não gera página, não entra na listagem e não entra no sitemap.
  */
 export async function getPosts(): Promise<Post[]> {
-  const agora = Date.now();
+  // BLOG_AGORA=2027-12-31 npm run build simula outra data, para conferir
+  // localmente os posts programados. Sem a variável, vale o momento do build.
+  const simulado = process.env.BLOG_AGORA
+    ? Date.parse(process.env.BLOG_AGORA)
+    : NaN;
+  const agora = Number.isNaN(simulado) ? Date.now() : simulado;
   const posts = await getCollection('blog', ({ data }) => !data.draft);
 
   return posts
