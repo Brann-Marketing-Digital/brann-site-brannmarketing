@@ -1,11 +1,30 @@
 ---
 /**
- * Abertura do site: vídeo mudo de 4s em tela cheia, a cada carregamento da página.
+ * Abertura do site: vídeo mudo de 4s em tela cheia, uma vez por visita.
+ * Quem volta para a home vindo de outra página (ou recarrega na mesma aba) não
+ * vê de novo: a marca fica guardada no sessionStorage, que zera quando a aba
+ * fecha. Numa visita nova, a abertura toca outra vez.
  * Vertical em telas em pé (celular), horizontal nas demais. Termina sozinha,
  * pode ser pulada com um clique/toque na tela (ou Esc) e não aparece para quem
  * prefere menos movimento.
  */
 ---
+
+<script is:inline>
+  // Roda antes da primeira pintura: se a abertura já foi vista nesta visita,
+  // ela nem aparece, sem piscar a tela preta.
+  try {
+    if (sessionStorage.getItem('brann-intro-vista')) {
+      document.documentElement.classList.add('intro-vista');
+    }
+  } catch (e) {}
+</script>
+
+<style is:global>
+  .intro-vista #intro {
+    display: none;
+  }
+</style>
 
 <div
   id="intro"
@@ -48,10 +67,16 @@
   if (
     !intro ||
     !video ||
+    document.documentElement.classList.contains('intro-vista') ||
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
   ) {
     intro?.remove();
   } else {
+    try {
+      sessionStorage.setItem('brann-intro-vista', '1');
+    } catch {
+      // Sem sessionStorage (navegação privada restrita): segue tocando sempre.
+    }
     document.documentElement.style.overflow = 'hidden';
     video.src = window.matchMedia('(orientation: portrait)').matches
       ? video.dataset.vertical!
